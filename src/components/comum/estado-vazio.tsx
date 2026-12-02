@@ -31,8 +31,3 @@ export function EstadoVazio({
     </section>
   );
 }
-
-/** Aviso das telas que ainda serão construídas, com a fase do plano. */
-export function SeloEmBreve({ fase }: { fase: string }) {
-  return <p className="text-sm text-muted-foreground">Previsto para a {fase}.</p>;
-}
