@@ -43,8 +43,11 @@ for (const trava of [path.join(dados, NOME, ".lock"), path.join(dados, "durable-
       rmdirSync(trava);
       console.log(`Trava velha do banco removida: ${trava}`);
     }
-  } catch {
-    // Não existe: tudo certo.
+  } catch (erro) {
+    // Não existe: tudo certo. Outro erro (pasta presa por outro programa) deixava o banco subir vazio sem aviso.
+    if (erro?.code !== "ENOENT") {
+      console.warn(`Não consegui remover a trava ${trava} (${erro?.code}). Se o banco subir vazio, rode npm run db:subir de novo.`);
+    }
   }
 }
 
