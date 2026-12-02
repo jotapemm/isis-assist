@@ -43,6 +43,9 @@ concluir; títulos com palavras de conserto sugerem abrir uma ordem de serviço 
 `/api/relatorios/<mensal|anual|ir>?periodo=…&formato=pdf|xlsx`. Receitas pelo regime de caixa (data do pagamento);
 as contas ficam em [src/modulos/relatorios/regras.ts](src/modulos/relatorios/regras.ts).
 
+**Importar planilha:** feito pelo suporte, sob medida. A tela `/importar` explica os passos e abre a conversa por
+WhatsApp ou e-mail com a mensagem pronta (`NEXT_PUBLIC_SUPORTE_WHATSAPP` e `NEXT_PUBLIC_SUPORTE_EMAIL`).
+
 **LGPD:** cadastro com aceite dos Termos e da Política de Privacidade (`/termos`, `/privacidade`); cada inquilino
 tem "Baixar os dados" (JSON) e "Apagar dados pessoais" no menu ⋯ (nome e CPF ficam até o fim do prazo do imposto
 de renda e a rotina diária apaga depois — [src/modulos/inquilinos/privacidade.ts](src/modulos/inquilinos/privacidade.ts));

@@ -2,7 +2,7 @@
 
 > Arquitetura e roteiro de implementação. Versão 1 — aprovado em 21/10/2026.
 
-**Andamento:** Fase 0 concluída (21/10/2026). Fases 1, 2 e 3 concluídas (22/10/2026). Deploy de demonstração, LGPD e Fase 4 concluídos (23/10/2026). Fase 5 concluída (26/10/2026). Fase 6 concluída (27/10/2026). Próxima: Fase 7 — Importação (a cliente confirma o formato das planilhas).
+**Andamento:** Fase 0 concluída (21/10/2026). Fases 1, 2 e 3 concluídas (22/10/2026). Deploy de demonstração, LGPD e Fase 4 concluídos (23/10/2026). Fase 5 concluída (26/10/2026). Fase 6 concluída (27/10/2026). Fase 7 virou serviço do suporte (02/12/2026): a tela Importar explica e abre a conversa (WhatsApp/e-mail). Próxima: Fase 8 — Acabamento e venda.
 
 Sistema web (PWA) de gestão de aluguéis residenciais para substituir as planilhas da proprietária.
 Prioridades, nesta ordem: **simples para quem não é técnica**, **ótimo no celular**, **bonito**.
@@ -247,7 +247,7 @@ No desktop, o mesmo conteúdo vira barra lateral.
 | Financeiro | Cobranças do mês (pendentes, atrasadas, pagas) · **Registrar pagamento** (gaveta: valor já preenchido com multa/juros, data de hoje, PIX → confirmar) · Recibo PDF · Despesas · Relatórios mensal/anual (PDF e Excel) · Informe de IR |
 | Manutenções | Ordens de serviço (lista com filtros; colunas por status no desktop) · Detalhe/formulário com fotos · Prestadores |
 | Lembretes | Lista (atrasados, hoje, semana, depois, concluídos) · Calendário mensal · Formulário |
-| Importar | Tipo → enviar arquivo → **mapear colunas** → prévia com erros apontados → confirmar → resultado (com "desfazer") |
+| Importar | Explica que o suporte importa (manda a planilha → o suporte importa → você confere) e abre a conversa por WhatsApp ou e-mail; personalizações pelo mesmo canal |
 | Configurações | Dados do locador (saem no recibo) · Propriedades · Multa, juros e carência · Aparência (claro/escuro) · Trocar senha |
 
 **Princípios de UX**
@@ -274,7 +274,7 @@ Cada fase termina com o projeto rodando e o seed atualizado para demonstrar o qu
 | **4 — Manutenções** | Ordens de serviço com fotos, prestadores, pergunta de status do apto, custo → despesa automática | controlar consertos e seu custo |
 | **5 — Lembretes** | Anotações e lembretes, recorrência, lista e calendário, ações sugeridas, lembretes do sistema | organizar a rotina |
 | **6 — Painel e relatórios** | Métricas completas, vencimentos 30/60/90, gráfico 12 meses, relatórios mensal/anual em PDF e Excel, informe de IR | apresentar números e entregar ao contador |
-| **7 — Importação** | Leitura de .xlsx/.csv, mapeamento de colunas, prévia com erros, importação de aptos/inquilinos/contratos, desfazer | migrar as planilhas da cliente |
+| **7 — Importação** | ~~Leitura de .xlsx/.csv, mapeamento de colunas, prévia, desfazer~~ → serviço do suporte: cada planilha é de um jeito, então quem importa é o suporte (scripts sob medida), e a tela só abre a conversa | migrar as planilhas da cliente |
 | **8 — Acabamento e venda** | Seed de demonstração caprichado, página offline, revisão mobile e acessibilidade, testes dos fluxos críticos, deploy, docs do v2 | demonstrar e vender |
 
 ---
@@ -297,7 +297,7 @@ Cada fase termina com o projeto rodando e o seed atualizado para demonstrar o qu
 ## 7. Pontos em aberto
 
 - **Planilhas atuais da cliente** — uma cópia (mesmo anonimizada) valida o modelo e define a importação.
-  A cliente vai confirmar a formatação antes da Fase 7.
+  Decidido em 02/12/2026: a importação é feita pelo suporte, sob medida, e não por uma tela de mapear colunas.
 - ~~Residencial de casas~~ — resolvido na Fase 3: cada residencial tem um tipo (`EDIFICIO` ou `CASAS`). Com casas,
   a numeração é em sequência (Casa 01, 02, 03…), o mapa vira uma vila e os textos trocam "apartamento" por "casa"
   ([src/modulos/apartamentos/vocabulario.ts](../src/modulos/apartamentos/vocabulario.ts)).
